@@ -187,7 +187,10 @@
         <div class="tvapp">
           <span class="label">Android TV</span>
           <div class="tvapp__row">
-            <p>Watch or listen on your TV with nothing but the remote control. Free app for Android TV and Google TV.</p>
+            <div class="tvapp__text">
+              <p>Watch or listen on your TV with nothing but the remote control. Free app for Android TV and Google TV.</p>
+              <button type="button" class="tvapp__howto" id="openTvGuide" aria-haspopup="dialog" aria-controls="tvGuide">How to install</button>
+            </div>
             <a class="btn" href="https://github.com/sataniarch/satania-tv/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download the Android TV app">
               <svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span>
             </a>
@@ -450,6 +453,48 @@
       <legend>Saved data</legend>
       <button class="btn btn--danger" type="button" id="clearData">Clear favorites and history</button>
     </fieldset>
+  </form>
+</dialog>
+
+<dialog class="settings guide" id="tvGuide" aria-labelledby="tvGuideTitle">
+  <form method="dialog" class="settings__form guide__form">
+    <div class="settings__head">
+      <h2 id="tvGuideTitle">How to install</h2>
+    </div>
+    <p class="guide__lead">The app is not in an app store, so you install the APK file yourself. It takes about two minutes.</p>
+
+    <section class="guide__sec">
+      <h3>Easiest: with Send files to TV on your TV and phone</h3>
+      <ol class="guide__steps">
+        <li>Install <strong>Send files to TV</strong> (by Yablio) on your TV and on your phone. A phone is easiest to use.</li>
+        <li>Download <code>satania-archive-tv.apk</code> from the <a href="https://github.com/sataniarch/satania-tv/releases/latest" target="_blank" rel="noopener noreferrer">Releases page</a> on your phone.</li>
+        <li>Open <strong>Send files to TV</strong> on both devices. On the TV, choose <strong>Receive</strong>; on the phone, choose <strong>Send</strong>.</li>
+        <li>On the phone, select the downloaded APK and wait until it finds your TV.</li>
+        <li>Tap the name of your TV and wait for the transfer to finish.</li>
+        <li>On the TV, select the received APK with the remote, press OK, choose <strong>Open</strong>, then <strong>Install</strong>. When asked, allow <strong>Send files to TV</strong> to install unknown apps.</li>
+      </ol>
+    </section>
+
+    <section class="guide__sec">
+      <h3>With a USB stick</h3>
+      <ol class="guide__steps">
+        <li>Download <code>satania-archive-tv.apk</code> from the <a href="https://github.com/sataniarch/satania-tv/releases/latest" target="_blank" rel="noopener noreferrer">Releases page</a> on a computer or phone and copy it to a USB stick.</li>
+        <li>Plug the stick into the TV and open the file with a file manager app.</li>
+        <li>Allow installing from unknown sources when the TV asks, then press <strong>Install</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="guide__sec">
+      <h3>From a computer with ADB</h3>
+      <pre class="guide__code"><code>adb connect &lt;your-tv-ip&gt;
+adb install satania-archive-tv.apk</code></pre>
+    </section>
+
+    <p class="guide__note">Menu names differ between TVs. If installation is blocked, look for <strong>Settings → Security → Unknown sources</strong> (sometimes called “Install unknown apps”) and allow it for the app you used.</p>
+
+    <div class="guide__foot">
+      <button class="btn" type="submit">Close</button>
+    </div>
   </form>
 </dialog>
 

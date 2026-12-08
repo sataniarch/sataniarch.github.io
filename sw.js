@@ -1,4 +1,4 @@
-const VERSION = 'sa-v8';
+const VERSION = 'sa-v9';
 const CORE = `${VERSION}-core`;
 const RUNTIME = `${VERSION}-runtime`;
 
