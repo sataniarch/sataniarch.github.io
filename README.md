@@ -53,8 +53,6 @@ Prefer the big screen? **Satania Archive for Android TV** is a free app for Andr
 
 ## About
 
-*The same notes you see on the About page of the website.*
-
 **Satania Archive** is an independent, fan-run collection of Satania's meditations — voice, breath, and silence, addressed at once to the light and to the darkness within. We do not create these recordings. We preserve them.
 
 The archive is maintained by anonymous keepers from the community. We are not affiliated with the original creator and do not speak on their behalf — we simply guard what could have been lost.
