@@ -55,6 +55,15 @@ export function initSettings() {
     dialog.showModal();
   });
 
+  const guide = $('#tvGuide');
+  $('#openTvGuide').addEventListener('click', () => {
+    guide.showModal();
+    guide.scrollTop = 0;
+  });
+  guide.addEventListener('click', (e) => {
+    if (e.target === guide) guide.close();
+  });
+
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
