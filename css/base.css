@@ -82,6 +82,7 @@ p{margin:0}
   transition:background .2s,color .2s,border-color .2s;
 }
 .btn .i{width:18px;height:18px}
+a.btn{text-decoration:none}
 @media (hover:hover){.btn:hover{border-color:var(--white)}}
 .btn--solid{background:var(--white);color:#0a0a0a;border-color:var(--white)}
 @media (hover:hover){.btn--solid:hover{background:var(--ink)}}
@@ -255,6 +256,11 @@ main:focus,main:focus-visible{outline:none}
 .notice{max-width:640px;margin:0 auto;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--white);padding:22px 26px}
 .label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
 .notice p{font-style:italic}
+.tvapp{max-width:640px;margin:28px auto 0;text-align:left}
+.tvapp .label{color:var(--ink-faint);margin-bottom:8px}
+.tvapp__row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tvapp__row p{flex:1 1 260px;margin:0;color:var(--ink-dim);font-size:.95rem}
+.tvapp__row .btn{flex:none}
 .elsewhere{max-width:640px;margin:28px auto 0;text-align:left}
 .elsewhere .label{color:var(--ink-faint);margin-bottom:8px}
 .elsewhere__list{list-style:none;margin:0;padding:0}
