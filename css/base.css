@@ -261,6 +261,34 @@ main:focus,main:focus-visible{outline:none}
 .tvapp__row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tvapp__row p{flex:1 1 260px;margin:0;color:var(--ink-dim);font-size:.95rem}
 .tvapp__row .btn{flex:none}
+.tvapp__text{flex:1 1 260px;min-width:0}
+.tvapp__text p{margin:0}
+.tvapp__howto{display:block;margin:8px 0 0;padding:6px 0;background:none;border:0;color:var(--white);font:inherit;font-weight:700;font-size:.95rem;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.tvapp__howto:hover{text-decoration-thickness:2px}}
+
+.settings.guide{width:min(640px,calc(100% - 24px))}
+.guide__form{padding-bottom:0}
+.guide__lead{margin:6px 0 4px;color:var(--ink-dim)}
+.guide__sec{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.guide__sec h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);line-height:1.5;margin-bottom:14px}
+.guide__steps{list-style:none;counter-reset:step;margin:0;padding:0}
+.guide__steps li{counter-increment:step;position:relative;padding:0 0 14px 42px;color:var(--ink-dim);font-size:1.02rem;line-height:1.5}
+.guide__steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line-strong);font-family:var(--mono);font-size:.74rem;color:var(--ink)}
+.guide__steps strong{color:var(--ink);font-weight:500}
+.guide__steps code{font-family:var(--mono);font-size:.85em;color:var(--ink);background:var(--panel-3);padding:1px 6px;word-break:break-all}
+.guide a{color:var(--ink)}
+.guide__code{margin:0 0 14px;padding:14px 16px;background:var(--void);border:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.guide__code code{font-family:var(--mono);font-size:.82rem;line-height:1.7;color:var(--ink);white-space:pre}
+.guide__note{margin:4px 0 0;padding:16px 18px;background:var(--panel-2);border-left:3px solid var(--white);color:var(--ink-dim);font-size:.98rem}
+.guide__note strong{color:var(--ink);font-weight:500}
+.guide__foot{position:sticky;bottom:0;margin:20px -22px 0;padding:14px 22px calc(14px + var(--safe-b));background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+@media (max-width:719px){
+  .guide__form{padding-bottom:0}
+  .guide__foot{margin:18px -16px 0;padding-left:16px;padding-right:16px}
+  .guide__foot .btn{width:100%}
+  .guide__steps li{padding-left:38px;font-size:1rem}
+}
+
 .elsewhere{max-width:640px;margin:28px auto 0;text-align:left}
 .elsewhere .label{color:var(--ink-faint);margin-bottom:8px}
 .elsewhere__list{list-style:none;margin:0;padding:0}
@@ -389,7 +417,7 @@ main:focus,main:focus-visible{outline:none}
 html.calm .sigil__ring,html.calm .sigil__glow{animation:none}
 html.calm .view{animation:none}
 html.calm *{transition-duration:.001ms!important}
-html.calm .settings,html.calm .settings::backdrop{transition-duration:.001ms!important}
+html.calm .settings,html.calm .settings::backdrop,html.calm .guide,html.calm .guide::backdrop{transition-duration:.001ms!important}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
