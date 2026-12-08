@@ -1,0 +1,70 @@
+Satania Archive (website)
+Copyright (C) 2026 Satania Archive
+Contact: thesatania@proton.me
+Source code: https://github.com/sataniarch/sataniarch.github.io
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program (see the file LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+
+ADDITIONAL TERMS (GNU GPL version 3, section 7)
+
+The following terms are added under section 7 of the GNU General Public
+License, version 3. They apply to this work and to every work based on it.
+
+1. Attribution (section 7(b)).
+   Every copy and every modified version, including forks, must keep the
+   LICENSE file, this NOTICE file and the copyright notices. A modified version
+   that has an About page or a similar place for legal information must also
+   state: "Based on Satania Archive by Satania Archive,
+   https://github.com/sataniarch/sataniarch.github.io".
+
+2. Modified versions (section 7(c)).
+   A modified version must be clearly marked as different from the original and
+   must not be presented as the original or as an official release.
+
+3. Name and logo (section 7(e)).
+   No rights are granted to use the name "Satania Archive", or
+   the Satania logo, as the name or identity of a modified version.
+   They may be used only to say truthfully that your work is based on this one.
+
+
+WHAT THIS NOTICE COVERS
+
+Covered by the license above: the source code in this repository (index.html,
+sw.js, manifest.webmanifest, and the folders css/, js/ and tools/).
+
+Not covered:
+- The meditations and other recordings. They are not made by this project, they
+  belong to their respective owners and are streamed from the Internet Archive
+  and Google Drive. The titles, links and thumbnails in meditations.json,
+  webarchive.json, durations.json and assets/thumbs only point to them.
+- The Satania logo and the images made from it (assets/satania-logo.webp,
+  assets/satania-banner.webp and the icons in assets/icons). They are included
+  only so that the official website can be built. See term 3.
+
+
+THIRD-PARTY COMPONENTS (each under its own license)
+
+Forum font (fonts/forum-400.woff2)
+  Copyright (c) 2011, Denis Masharov. SIL Open Font License 1.1.
+
+EB Garamond font (fonts/garamond-400.woff2, fonts/garamond-400i.woff2,
+fonts/garamond-500.woff2)
+  Copyright 2017 The EB Garamond Project Authors
+  (https://github.com/octaviopardo/EBGaramond12). SIL Open Font License 1.1.
+
+JetBrains Mono font (fonts/mono-400.woff2, fonts/mono-500.woff2)
+  Copyright 2020 The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono). SIL Open Font License 1.1.
+
+  The SIL Open Font License 1.1 is available at https://openfontlicense.org
