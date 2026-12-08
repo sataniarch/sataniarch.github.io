@@ -1,66 +1,140 @@
 # Satania Archive
 
-Static site for GitHub Pages. No build step: upload the files as they are.
+**The Light and The Darkness**
 
-## Files
+Watch or listen to the meditations of the Satania Archive in your browser, on any device.
 
-- `index.html`, `css/`, `js/`, `fonts/` — the site
-- `meditations.json` — the catalog. Add new entries to the end so numbers and thumbnail names stay stable
-- `webarchive.json` — Internet Archive links per meditation: `id`, `title`, `url` (video) and `audio` (mp3). Entries without a video link play through Google Drive; entries without an `audio` link play the video even in Audio mode
-- `durations.json` — optional lengths in seconds, keyed by id (shared by video and audio)
-- `assets/` — logo, banner and `thumbs/001.webp`, `002.webp`, … (number = position in `meditations.json`)
-- `manifest.webmanifest`, `sw.js` — home screen install and offline shell
+**[▶ Open the website](https://sataniarch.github.io/)** · **[📺 Android TV app](https://github.com/sataniarch/satania-tv/releases/latest)**
 
-## Playback modes
+---
 
-Two settings work together (Settings, or the **Source** button under the player, which acts as "Play as"):
+## What is this?
 
-- **Playback**: Video or Audio only (`mode` in the saved preferences)
-- **Video source**: Internet Archive or Google Drive (`source`)
+Satania Archive is a free website that gives you the whole collection of Satania's meditations, mantras and chants in one place. Pick one, press play, and watch it as a video or just listen to it, for example before sleep.
 
-Audio exists on the Internet Archive only, so the two never contradict each other (`js/store.js`): choosing Audio only switches the source to Internet Archive, and choosing Google Drive switches Playback to Video. Changing the mode from the player carries the current position over without any notice. Saved positions, favorites and history are shared by both modes. If a meditation has no `audio` link, it plays as video for that track and the saved mode stays as it was.
+All recordings are streamed from the [Internet Archive](https://archive.org/details/satania_archive), with Google Drive as a fallback for the few that are not there yet. The website has no account, no ads and no tracking. Your favorites and your place in each meditation stay in your own browser.
 
-## Player
+## What you can do
 
-The video controls are drawn on top of the video (`js/controls.js`, `js/seekbar.js`, `js/player.js`, `css/player.css`), so they stay in full screen too. Share, download, favorite, autoplay and source live under the video. Google Drive playback is an iframe, so it keeps Google's own controls.
+- **Browse everything.** Archive lists every meditation. Playlists group them by entity, practice and theme.
+- **Video or audio.** Switch at any time. Audio only is lighter on data and suits listening in the background.
+- **Pick up where you stopped.** Every meditation remembers its position.
+- **Favorites and history.** Mark meditations with the heart and find them again in Library.
+- **Search and sort.** Find a meditation by title, or sort by archive order, newest first or A–Z.
+- **Sleep timer.** Stop after a set time or at the end of the meditation.
+- **Your speed.** Change the playback speed to suit you.
+- **After a meditation ends.** Play the next one, repeat this one, or stop.
+- **Lock screen controls.** Play, pause and skip from your phone's lock screen or notification area.
+- **Pop-out player and full screen.** Keep listening while you do something else.
+- **Share and download.** Share any meditation, or download the file to keep.
+- **Install it.** Add the website to your home screen and it opens like an app.
+- **Gentle on old devices.** Calm mode turns off animations and glow effects.
 
-Audio uses its own `<audio>` element and the same controls, queue, sleep timer, speed, lock screen controls and keyboard shortcuts as video; full screen and pop-out are video only. The cover animation lives in `css/audio.css`.
+## Android TV app
 
-## Animations
+Prefer the big screen? **Satania Archive for Android TV** is a free app for Android TV, Google TV and Android TV boxes, controlled with nothing but the remote.
 
-`js/motion.js` animates opening/closing the player card and flying it to the mini bar and back (the video travels along its real path). The settings dialog animates in pure CSS (`css/base.css`). The audio cover (breathing glow and rings) animates only while playing. All of it is off in **Calm mode** (`html.calm`) and with the system "reduce motion" setting.
+**[⬇ Download the latest version](https://github.com/sataniarch/satania-tv/releases/latest)** (look for `satania-archive-tv.apk`). Installation steps are in the [app repository](https://github.com/sataniarch/satania-tv).
 
-## Adding a meditation
+## Keyboard shortcuts
 
-1. Append an entry to `meditations.json`.
-2. Append its entry to `webarchive.json` with both links:
+| Key | What it does |
+|---|---|
+| Space / K | Play or pause |
+| ← → / J L | Back or forward 10 seconds |
+| 0 – 9 | Jump to 0 – 90 % |
+| Shift + ← → | Previous or next meditation |
+| ↑ ↓ | Volume |
+| M | Mute |
+| F / double-click | Full screen (video) |
+| Esc | Leave full screen, then minimize |
 
-       { "id": "…", "title": "…", "url": "https://archive.org/download/…mp4", "audio": "https://archive.org/download/…mp3" }
+---
 
-3. Add `assets/thumbs/NNN.webp` (used as the cover in Audio mode too).
-4. Run `node tools/check-catalog.mjs` to catch typos before uploading.
-5. Optionally refresh durations (below).
+## About
 
-## Durations
+*The same notes you see on the About page of the website.*
 
-Needs Node 18+ and `ffprobe` (part of ffmpeg) on your computer:
+**Satania Archive** is an independent, fan-run collection of Satania's meditations — voice, breath, and silence, addressed at once to the light and to the darkness within. We do not create these recordings. We preserve them.
 
-    node tools/measure-durations.mjs
+The archive is maintained by anonymous keepers from the community. We are not affiliated with the original creator and do not speak on their behalf — we simply guard what could have been lost.
 
-It fills `durations.json` for meditations that are not listed yet (it reads the mp3 when there is one, which is lighter). Commit the result.
+> An archive of Satania's meditations. The original channel has been blocked by YouTube. We preserve the legacy. Ave Satanas!
 
-## Checking the lists
+## Our other resources
 
-    node tools/check-catalog.mjs
+| Where | Link |
+|---|---|
+| YouTube | https://www.youtube.com/@The_Satania_Archive/ |
+| Telegram | https://t.me/The_Satania_Archive |
+| Rumble | https://rumble.com/c/c-7938906 |
+| Telegram Archive | https://t.me/The_Satania_Archive_Meditations |
+| Internet Archive | https://archive.org/details/satania_archive |
+| GitHub | https://github.com/sataniarch |
+| Proton Email | thesatania@proton.me |
 
-Needs Node 18+. It checks that ids are unique, every meditation has a video and an audio link, every id in `webarchive.json` exists in `meditations.json`, and every thumbnail is present. It exits with an error only for real problems; missing audio, thumbnails or durations are listed as warnings.
+---
 
-## Local preview
+<details>
+<summary><b>For developers</b></summary>
 
-    python3 -m http.server 8000
+The website is plain HTML, CSS and JavaScript (ES modules) with no build step. It is hosted on GitHub Pages and works offline after the first visit thanks to a service worker.
 
-Open http://localhost:8000. The service worker only runs on `localhost` and HTTPS.
+```
+index.html              the page and its markup
+css/                    styles for the site, the player and the audio view
+js/                     the interface (ES modules)
+fonts/                  self-hosted fonts
+assets/                 logo, banner, icons and thumbnails
+meditations.json        the catalog: id, title and playlists
+webarchive.json         Internet Archive video and audio links
+durations.json          lengths of the recordings
+sw.js                   service worker (offline shell)
+manifest.webmanifest    install-as-app settings
+tools/                  catalog check and duration measuring scripts
+```
 
-## After changing site files
+**Run it locally**
+```
+python3 -m http.server 8000
+```
+Then open http://localhost:8000/ in your browser. The service worker is only registered on `localhost` and `https`.
 
-Edit `VERSION` at the top of `sw.js` (for example `sa-v2`) so installed copies refresh.
+**Check the catalog**
+```
+node tools/check-catalog.mjs
+```
+Looks for duplicate or missing ids, broken Internet Archive links, missing thumbnails and meditations without a duration.
+
+**Measure durations**
+```
+node tools/measure-durations.mjs
+```
+Fills `durations.json` for new meditations. Needs `ffprobe` (part of FFmpeg).
+
+**Catalog rules**
+Thumbnails are `assets/thumbs/NNN.webp`, where NNN is the position in `meditations.json`, so the order must never change: only add new entries at the end. A meditation without an entry in `webarchive.json` plays through Google Drive only.
+
+**Releasing a change**
+Raise `VERSION` in `sw.js` when the files in its `SHELL` list change, so that visitors get the new version.
+
+**Credits**
+Fonts Forum, EB Garamond and JetBrains Mono are used under the SIL Open Font License.
+
+</details>
+
+---
+
+## License
+
+Satania Archive is free software under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). In short: you may use, study, change and share the website, but everyone who passes it on, or passes on a version based on it, must give the same freedoms to others. That means publishing the source code under the same license and crediting Satania Archive as the original author.
+
+1. **What the license covers.** Only the code of the website. The meditations and other recordings are not ours: we do not create them, they belong to their owners and are streamed from the Internet Archive and Google Drive. The fonts and other third-party parts keep their own licenses, listed in [NOTICE](NOTICE).
+2. **Name and logo.** The name "Satania Archive" and the logo are not licensed. A version made by someone else must use a different name and logo and must not pass itself off as the official website. You may say that it is based on this project.
+3. **Making your own version.** Whether you use the Fork button or copy the code, keep the `LICENSE` and `NOTICE` files, mark your changes, and publish your source code under the same license. If your website has an About page, add the line: *Based on Satania Archive by Satania Archive, https://github.com/sataniarch/sataniarch.github.io*.
+
+Questions, permissions and anything else about the project: **thesatania@proton.me**
+
+---
+
+Maintained by Satania Archive
